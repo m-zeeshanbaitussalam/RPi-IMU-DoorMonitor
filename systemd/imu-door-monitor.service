@@ -1,0 +1,15 @@
+[Unit]
+Description=Raspberry Pi MPU6050 Door/Chiller State Monitor
+After=multi-user.target
+
+[Service]
+Type=simple
+User=pi
+WorkingDirectory=/opt/imu-door-monitor
+Environment=DOOR_STATE_FILE=/var/lib/imu-door-monitor/door_state.txt
+ExecStart=/usr/bin/python3 /opt/imu-door-monitor/door_monitor.py
+Restart=always
+RestartSec=3
+
+[Install]
+WantedBy=multi-user.target
